@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Monitoring Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #1e1e2f;
+        color: #fff;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .card {
+        background: #2a2a40;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #2a2a40;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #444;
+        text-align: left;
+      }
+
+      th {
+        background: #111;
+      }
+
+      .UP {
+        color: #00ff9c;
+        font-weight: bold;
+      }
+
+      .DOWN {
+        color: #ff4d4d;
+        font-weight: bold;
+      }
+
+      .ERROR {
+        color: orange;
+        font-weight: bold;
+      }
+
+      #statusChart {
+        max-height: 250px;
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>📊 Monitoring Dashboard</h1>
+
+    <!-- Chart Section -->
+    <div class="card">
+      <h2>API Status Over Time</h2>
+      <canvas id="statusChart"></canvas>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card">
+      <h2>Recent Activity</h2>
+
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Details</th>
+          <th>Time</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+
+          <td>
+            {% if row[2] == "UP" %}
+            <span class="UP">🟢 UP</span>
+            {% elif row[2] == "DOWN" %}
+            <span class="DOWN">🔴 DOWN</span>
+            {% else %}
+            <span class="ERROR">🟠 {{ row[2] }}</span>
+            {% endif %}
+          </td>
+
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <script>
+      let chart;
+
+      async function loadChart() {
+        const res = await fetch("/api/results");
+        const data = await res.json();
+
+        const labels = data.map((d) => d.timestamp).reverse();
+        const values = data.map((d) => (d.status === "UP" ? 1 : 0)).reverse();
+
+        if (chart) {
+          chart.destroy();
+        }
+
+        chart = new Chart(document.getElementById("statusChart"), {
+          type: "line",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "API Status (1=UP, 0=DOWN)",
+                data: values,
+                borderColor: "#00ff9c",
+                backgroundColor: "rgba(0,255,156,0.2)",
+                tension: 0.3,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                ticks: {
+                  callback: (val) => (val === 1 ? "UP" : "DOWN"),
+                },
+              },
+            },
+          },
+        });
+      }
+
+      // Load initially
+      loadChart();
+
+      // Auto-refresh every 3 seconds
+      setInterval(loadChart, 3000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+2024-01-15 08:00:00 INFO RUN MODE: demo
+2024-01-15 08:00:01 INFO Checking API: Google
+2024-01-15 08:00:02 INFO Checking API: GitHub
+2024-01-15 08:00:03 INFO Checking weather: Rockford,MI,US
+2024-01-15 08:00:04 INFO Checking weather: Grand Rapids,MI,US
+2024-01-15 08:00:05 INFO Evaluating result: {'type': 'api', 'name': 'Google', 'status': 'DOWN', 'status_code': 500, 'response_time': 9999}
+2024-01-15 08:00:05 INFO Evaluating result: {'type': 'api', 'name': 'GitHub', 'status': 'DOWN', 'status_code': 500, 'response_time': 9999}
+2024-01-15 08:00:06 INFO Evaluating result: {'type': 'weather', 'city': 'Rockford,MI,US', 'status': 'ERROR', 'error': 'Simulated weather API failure (demo mode)'}
+2024-01-15 08:00:06 INFO Evaluating result: {'type': 'weather', 'city': 'Grand Rapids,MI,US', 'status': 'ERROR', 'error': 'Simulated weather API failure (demo mode)'}
+2024-01-15 08:00:07 INFO ===== SYSTEM REPORT =====
+2024-01-15 08:00:07 INFO APIs UP: 0
+2024-01-15 08:00:07 INFO APIs DOWN: 2
+2024-01-15 08:00:07 INFO Weather OK: 0
+2024-01-15 08:00:07 INFO Weather Errors: 2
+2024-01-15 08:00:07 INFO Alerts Triggered: 4
+2024-01-15 08:00:07 INFO =========================
+2024-01-15 08:01:00 INFO RUN MODE: prod
+2024-01-15 08:01:01 INFO Checking API: Google
+2024-01-15 08:01:02 INFO Checking API: GitHub
+2024-01-15 08:01:03 INFO Checking weather: Rockford,MI,US
+2024-01-15 08:01:04 INFO Checking weather: Grand Rapids,MI,US
+2024-01-15 08:01:05 INFO Evaluating result: {'type': 'api', 'name': 'Google', 'status': 'UP', 'status_code': 200, 'response_time': 142.5}
+2024-01-15 08:01:05 INFO Evaluating result: {'type': 'api', 'name': 'GitHub', 'status': 'UP', 'status_code': 200, 'response_time': 310.8}
+2024-01-15 08:01:06 INFO Evaluating result: {'type': 'weather', 'city': 'Rockford,MI,US', 'status': 'OK', 'temp': 72.3, 'condition': 'partly cloudy'}
+2024-01-15 08:01:06 INFO Evaluating result: {'type': 'weather', 'city': 'Grand Rapids,MI,US', 'status': 'OK', 'temp': 71.1, 'condition': 'clear sky'}
+2024-01-15 08:01:07 INFO ===== SYSTEM REPORT =====
+2024-01-15 08:01:07 INFO APIs UP: 2
+2024-01-15 08:01:07 INFO APIs DOWN: 0
+2024-01-15 08:01:07 INFO Weather OK: 2
+2024-01-15 08:01:07 INFO Weather Errors: 0
+2024-01-15 08:01:07 INFO Alerts Triggered: 0
+2024-01-15 08:01:07 INFO =========================
+2024-01-15 08:02:00 INFO RUN MODE: prod
+2024-01-15 08:02:01 INFO Checking API: Google
+2024-01-15 08:02:02 WARNING Response time 2450ms exceeds threshold 2000ms for Google
+2024-01-15 08:02:03 INFO Checking API: GitHub
+2024-01-15 08:02:05 ERROR GitHub returned status 503 - service unavailable
+2024-01-15 08:02:06 INFO Checking weather: Rockford,MI,US
+2024-01-15 08:02:07 WARNING High temp in Rockford,MI,US: 97.4
+2024-01-15 08:02:08 INFO Checking weather: Grand Rapids,MI,US
+2024-01-15 08:02:09 INFO Evaluating result: {'type': 'api', 'name': 'Google', 'status': 'DEGRADED', 'status_code': 200, 'response_time': 2450.0}
+2024-01-15 08:02:09 INFO Evaluating result: {'type': 'api', 'name': 'GitHub', 'status': 'DOWN', 'status_code': 503, 'response_time': 9999}
+2024-01-15 08:02:10 INFO Evaluating result: {'type': 'weather', 'city': 'Rockford,MI,US', 'status': 'OK', 'temp': 97.4, 'condition': 'sunny'}
+2024-01-15 08:02:10 INFO Evaluating result: {'type': 'weather', 'city': 'Grand Rapids,MI,US', 'status': 'OK', 'temp': 68.9, 'condition': 'overcast'}
+2024-01-15 08:02:11 INFO ===== SYSTEM REPORT =====
+2024-01-15 08:02:11 INFO APIs UP: 0
+2024-01-15 08:02:11 INFO APIs DOWN: 1
+2024-01-15 08:02:11 INFO Weather OK: 2
+2024-01-15 08:02:11 INFO Weather Errors: 0
+2024-01-15 08:02:11 INFO Alerts Triggered: 3
+2024-01-15 08:02:11 INFO =========================
+2024-01-15 08:03:00 INFO RUN MODE: prod
+2024-01-15 08:03:01 INFO Checking API: Google
+2024-01-15 08:03:02 INFO Checking API: GitHub
+2024-01-15 08:03:04 ERROR GitHub connection timed out after 3 retries
+2024-01-15 08:03:05 INFO Checking weather: Rockford,MI,US
+2024-01-15 08:03:06 ERROR Weather API failed for Rockford,MI,US: API key is missing
+2024-01-15 08:03:07 INFO Checking weather: Grand Rapids,MI,US
+2024-01-15 08:03:08 ERROR Weather API failed for Grand Rapids,MI,US: API key is missing
+2024-01-15 08:03:09 INFO Evaluating result: {'type': 'api', 'name': 'Google', 'status': 'UP', 'status_code': 200, 'response_time': 198.3}
+2024-01-15 08:03:09 INFO Evaluating result: {'type': 'api', 'name': 'GitHub', 'status': 'DOWN', 'status_code': None, 'response_time': 9999}
+2024-01-15 08:03:10 INFO Evaluating result: {'type': 'weather', 'city': 'Rockford,MI,US', 'status': 'ERROR', 'error': 'API key is missing'}
+2024-01-15 08:03:10 INFO Evaluating result: {'type': 'weather', 'city': 'Grand Rapids,MI,US', 'status': 'ERROR', 'error': 'API key is missing'}
+2024-01-15 08:03:11 CRITICAL GitHub is DOWN - 3 consecutive failures detected
+2024-01-15 08:03:11 INFO ===== SYSTEM REPORT =====
+2024-01-15 08:03:11 INFO APIs UP: 1
+2024-01-15 08:03:11 INFO APIs DOWN: 1
+2024-01-15 08:03:11 INFO Weather OK: 0
+2024-01-15 08:03:11 INFO Weather Errors: 2
+2024-01-15 08:03:11 INFO Alerts Triggered: 3
+2024-01-15 08:03:11 INFO =========================
+2024-01-15 08:04:00 INFO RUN MODE: prod
+2024-01-15 08:04:01 INFO Checking API: Google
+2024-01-15 08:04:02 INFO Checking API: GitHub
+2024-01-15 08:04:03 INFO Checking weather: Rockford,MI,US
+2024-01-15 08:04:04 WARNING Low temp in Rockford,MI,US: 5.2
+2024-01-15 08:04:05 INFO Checking weather: Grand Rapids,MI,US
+2024-01-15 08:04:06 INFO Evaluating result: {'type': 'api', 'name': 'Google', 'status': 'UP', 'status_code': 200, 'response_time': 167.4}
+2024-01-15 08:04:06 INFO Evaluating result: {'type': 'api', 'name': 'GitHub', 'status': 'UP', 'status_code': 200, 'response_time': 289.1}
+2024-01-15 08:04:07 INFO Evaluating result: {'type': 'weather', 'city': 'Rockford,MI,US', 'status': 'OK', 'temp': 5.2, 'condition': 'snow'}
+2024-01-15 08:04:07 INFO Evaluating result: {'type': 'weather', 'city': 'Grand Rapids,MI,US', 'status': 'OK', 'temp': 7.8, 'condition': 'light snow'}
+2024-01-15 08:04:08 INFO ===== SYSTEM REPORT =====
+2024-01-15 08:04:08 INFO APIs UP: 2
+2024-01-15 08:04:08 INFO APIs DOWN: 0
+2024-01-15 08:04:08 INFO Weather OK: 2
+2024-01-15 08:04:08 INFO Weather Errors: 0
+2024-01-15 08:04:08 INFO Alerts Triggered: 2
+2024-01-15 08:04:08 INFO =========================

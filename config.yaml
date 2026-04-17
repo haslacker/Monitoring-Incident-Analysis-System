@@ -1,0 +1,23 @@
+mode: demo
+# mode: prod
+interval: 60
+
+endpoints:
+  - name: Google
+    url: https://www.google.com
+
+  - name: GitHub
+    url: https://github.com
+
+weather:
+  cities:
+    - Rockford,MI,US
+    - Grand Rapids,MI,US
+
+alerts:
+  email_enabled: true
+
+thresholds:
+  response_time_ms: 2000
+  temp_high: 95
+  temp_low: 10
