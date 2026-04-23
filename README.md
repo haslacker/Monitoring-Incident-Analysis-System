@@ -313,3 +313,9 @@ monitoring-system/
 **Jasen Haslacker**
 
 Monitoring and incident analysis project demonstrating real-world system design, observability concepts, and full-stack integration in Python.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License — see the LICENSE file for details.
